@@ -61,11 +61,13 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(-jumpForceSide, jumpForceUp);
             jumpsRemaining--;
+            AudioManager.PlayJump();
         }
         else if (!clingingRight && Input.GetMouseButtonDown(1) && jumpsRemaining > 0)
         {
             rb.linearVelocity = new Vector2(jumpForceSide, jumpForceUp);
             jumpsRemaining--;
+            AudioManager.PlayJump();
         }
     }
 
@@ -87,6 +89,8 @@ public class PlayerController : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
+
+        AudioManager.PlayDeath();
 
         if (deathEffect != null)
         {
